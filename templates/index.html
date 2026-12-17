@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlateWise AI | Restaurant Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">P.</span><span><b>PlateWise<span> AI</span></b><small>RESTAURANT INTELLIGENCE</small></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav class="navigation">
+      <a class="nav-link active" href="#dashboard"><i>▦</i><span>Overview</span></a>
+      <a class="nav-link" href="#analytics"><i>▥</i><span>Analytics</span></a>
+      <a class="nav-link" href="#performance"><i>◫</i><span>Menu performance</span></a>
+      <a class="nav-link" href="#prediction"><i>✧</i><span>AI demand forecast</span></a>
+      <a class="nav-link" href="#insights"><i>◈</i><span>Smart insights</span></a>
+      <a class="nav-link" href="#advancedAnalytics"><i>▤</i><span>Advanced analytics</span></a>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="system-card"><span class="online-dot"></span><div><b>System operational</b><small>Machine learning engine</small></div></div>
+    <div class="profile"><div class="profile-avatar">PW</div><div><b>PlateWise Admin</b><small>Workspace owner</small></div><span class="profile-more">•••</span></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+      <div class="welcome"><div class="eyebrow">YOUR RESTAURANT AT A GLANCE</div><h1>Welcome back <span class="wave">✦</span></h1><p>Here’s what’s happening with your food business.</p></div>
+      <div class="top-actions"><label class="search-box"><span>⌕</span><input id="dashboardSearch" type="search" placeholder="Search menu items..."></label><div class="date-pill"><span>◷</span><span id="todayDate">Today</span></div><div class="top-avatar">PW</div></div>
+    </header>
+
+    <section id="dashboard" class="section-block">
+      <div class="section-title"><div><h2>Your performance today</h2><p>Quick snapshot from your available sales dataset</p></div><span class="dataset-pill"><span class="online-dot"></span> Demo dataset</span></div>
+      <div class="kpi-grid">
+        <article class="kpi-card mint"><div class="kpi-top"><span>Total food sold</span><span class="kpi-icon">↗</span></div><strong id="totalSales">--</strong><small>Units sold across the dataset</small><div class="kpi-foot">Sales volume</div></article>
+        <article class="kpi-card pink"><div class="kpi-top"><span>Total revenue</span><span class="kpi-icon">₹</span></div><strong id="totalRevenue">--</strong><small>Recorded historical revenue</small><div class="kpi-foot">Revenue generated</div></article>
+        <article class="kpi-card yellow"><div class="kpi-top"><span>Food waste</span><span class="kpi-icon">♧</span></div><strong id="totalWaste">--</strong><small>Unsold food units</small><div class="kpi-foot">Waste monitoring</div></article>
+        <article class="kpi-card lavender"><div class="kpi-top"><span>Waste percentage</span><span class="kpi-icon">％</span></div><strong id="wastePercentage">--</strong><small>Waste against prepared quantity</small><div class="kpi-foot">Efficiency indicator</div></article>
+      </div>
+    </section>
+
+    <section id="analytics" class="section-block">
+      <div class="section-title"><div><h2>Business analytics</h2><p>Understand sales, revenue and food waste patterns</p></div><span class="soft-label">LIVE FROM PROJECT DATA</span></div>
+      <div class="chart-grid">
+        <article class="surface chart-card chart-wide"><div class="card-heading"><div><h3>Revenue overview</h3><p>Daily revenue trend · latest 30 dataset days</p></div><span class="chart-chip mint-chip">Revenue</span></div><div class="chart-wrap"><canvas id="revenueChart"></canvas></div></article>
+        <article class="surface chart-card"><div class="card-heading"><div><h3>Sales vs food waste</h3><p>Daily quantity comparison</p></div><span class="chart-chip pink-chip">Comparison</span></div><div class="chart-wrap"><canvas id="wasteChart"></canvas></div></article>
+        <article class="surface chart-card"><div class="card-heading"><div><h3>Category mix</h3><p>Revenue contribution by category</p></div></div><div class="chart-wrap donut-wrap"><canvas id="categoryChart"></canvas></div><div id="categoryLegend" class="category-legend"></div></article>
+      </div>
+    </section>
+
+    <section id="performance" class="section-block">
+      <div class="section-title"><div><h2>Menu performance</h2><p>Find your best-selling and highest-waste food items</p></div><span class="soft-label">ITEM INSIGHTS</span></div>
+      <div class="performance-grid">
+        <article class="surface ranking-card"><div class="card-heading"><div><h3>Top-selling items</h3><p>Ranked by units sold</p></div><span class="mini-icon mint-icon">↗</span></div><div id="topSellingItems" class="ranking-list"><div class="loading">Loading menu insights…</div></div></article>
+        <article class="surface ranking-card"><div class="card-heading"><div><h3>Highest waste items</h3><p>Ranked by waste percentage</p></div><span class="mini-icon pink-icon">♧</span></div><div id="highestWasteItems" class="ranking-list"><div class="loading">Loading waste insights…</div></div></article>
+      </div>
+      <article class="surface table-card">
+        <div class="card-heading table-heading"><div><h3>Food item performance</h3><p>Detailed menu-level business performance</p></div><input id="tableSearch" class="table-search" placeholder="Filter items..." type="search"></div>
+        <div class="table-scroll"><table><thead><tr><th>Food item</th><th>Category</th><th>Units sold</th><th>Revenue</th><th>Food waste</th><th>Waste rate</th></tr></thead><tbody id="performanceTableBody"><tr><td colspan="6">Loading performance data…</td></tr></tbody></table></div>
+      </article>
+    </section>
+
+    <section id="prediction" class="section-block">
+      <div class="section-title"><div><h2>AI demand forecast</h2><p>Predict upcoming demand and plan food preparation</p></div><span class="ai-pill">✧ MACHINE LEARNING</span></div>
+      <div class="prediction-grid">
+        <article class="surface prediction-form">
+          <div class="form-heading"><span class="form-symbol">✧</span><div><h3>Generate a prediction</h3><p>Enter the expected operating conditions.</p></div></div>
+          <form id="predictionForm">
+            <div class="form-group"><label for="item">Select food item</label><select id="item" required><option value="">Loading food items...</option></select></div>
+            <div class="form-two"><div class="form-group"><label for="price">Price (₹)</label><input type="number" id="price" min=".01" step=".01" placeholder="e.g. 120" required></div><div class="form-group"><label for="temperature">Temperature (°C)</label><input type="number" id="temperature" min="-50" max="60" step=".1" placeholder="e.g. 28"></div></div>
+            <div class="form-two"><div class="form-group"><label for="rainfall">Rainfall</label><input type="number" id="rainfall" min="0" step=".1" placeholder="e.g. 2"></div><div class="form-group"><label for="promotion">Promotion</label><select id="promotion"><option value="0">No promotion</option><option value="1">Promotion active</option></select></div></div>
+            <button type="submit" id="predictButton" class="primary-button"><span>Generate AI forecast</span><span>↗</span></button><p id="formMessage" class="form-message"></p>
+          </form>
+        </article>
+        <article class="surface forecast-card">
+          <div class="card-heading"><div><span class="eyebrow">PREDICTION OUTPUT</span><h3>Forecast results</h3></div><span class="forecast-spark">✦</span></div>
+          <div id="emptyResult" class="empty-result"><div class="empty-illustration">✧</div><h4>Your forecast is ready to begin</h4><p>Choose a menu item and generate a prediction to see your AI-powered preparation recommendation.</p></div>
+          <div id="predictionResults" class="prediction-results hidden">
+            <div class="forecast-date">Forecast date <b id="forecastDate">--</b></div>
+            <div class="forecast-metrics"><div class="forecast-metric mint"><span>Predicted demand</span><strong id="predictedDemand">--</strong><small>Expected portions</small></div><div class="forecast-metric yellow"><span>Recommended preparation</span><strong id="recommendedPreparation">--</strong><small>Suggested portions</small></div></div>
+            <div class="risk-row"><div><small>Historical waste rate</small><b id="historicalWaste">--</b></div><div><small>Waste risk</small><b id="wasteRisk" class="risk-badge">--</b></div></div>
+            <p class="result-note">Includes a 10% preparation safety buffer. Waste risk is based on historical dataset records.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="insights" class="section-block">
+      <div class="section-title"><div><h2>Smart food insights</h2><p>Tools to support more informed restaurant decisions</p></div></div>
+      <div class="insights-grid">
+        <article class="insight-card mint"><span>↗</span><h3>Demand intelligence</h3><p>Use historical sales patterns to estimate upcoming food demand.</p></article>
+        <article class="insight-card pink"><span>♧</span><h3>Waste awareness</h3><p>Monitor food waste and identify menu items that need attention.</p></article>
+        <article class="insight-card yellow"><span>✧</span><h3>Smarter preparation</h3><p>Use model-based forecasts to guide preparation quantities.</p></article>
+      </div>
+    </section>
+
+    <section id="advancedAnalytics" class="section-block">
+      <div class="section-title"><div><h2>Advanced analytics</h2><p>Explore your data with custom filters and exportable reports</p></div><button id="downloadAnalytics" class="outline-button">↓ Export CSV</button></div>
+      <article class="surface filter-panel">
+        <div class="filter-grid">
+          <div class="form-group"><label for="analyticsStart">Start date</label><input type="date" id="analyticsStart"></div>
+          <div class="form-group"><label for="analyticsEnd">End date</label><input type="date" id="analyticsEnd"></div>
+          <div class="form-group"><label for="analyticsCategory">Category</label><select id="analyticsCategory"><option value="All">All categories</option></select></div>
+          <div class="form-group"><label for="analyticsItem">Food item</label><select id="analyticsItem"><option value="All">All items</option></select></div>
+          <div class="filter-actions"><button id="applyAnalyticsFilters" class="primary-button">Apply filters</button><button id="resetAnalyticsFilters" class="reset-button">Reset</button></div>
+        </div><p id="analyticsMessage" class="form-message"></p>
+      </article>
+      <div class="kpi-grid advanced-kpis">
+        <article class="kpi-card mint"><div class="kpi-top"><span>Filtered sales</span><span class="kpi-icon">↗</span></div><strong id="analyticsSales">--</strong><small>Units sold</small></article>
+        <article class="kpi-card pink"><div class="kpi-top"><span>Filtered revenue</span><span class="kpi-icon">₹</span></div><strong id="analyticsRevenue">--</strong><small>Revenue generated</small></article>
+        <article class="kpi-card yellow"><div class="kpi-top"><span>Filtered waste</span><span class="kpi-icon">♧</span></div><strong id="analyticsWaste">--</strong><small>Unsold units</small></article>
+        <article class="kpi-card lavender"><div class="kpi-top"><span>Waste rate</span><span class="kpi-icon">％</span></div><strong id="analyticsWasteRate">--</strong><small>Of prepared quantity</small></article>
+      </div>
+      <div class="chart-grid advanced-charts"><article class="surface chart-card"><div class="card-heading"><div><h3>Filtered revenue trend</h3><p>Based on selected filters</p></div></div><div class="chart-wrap"><canvas id="advancedRevenueChart"></canvas></div></article><article class="surface chart-card"><div class="card-heading"><div><h3>Filtered sales & waste</h3><p>Based on selected filters</p></div></div><div class="chart-wrap"><canvas id="advancedWasteChart"></canvas></div></article></div>
+    </section>
+    <footer class="footer"><span>PlateWise AI © 2026 · Intelligent food demand forecasting</span><span>Built with Python · Flask · Machine Learning</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>

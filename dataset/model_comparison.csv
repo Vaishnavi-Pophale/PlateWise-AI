@@ -1,0 +1,4 @@
+Model,MAE,RMSE,R2
+Gradient Boosting,4.151,5.208,0.4038
+Extra Trees,4.153,5.232,0.3984
+Random Forest,4.162,5.224,0.4001
